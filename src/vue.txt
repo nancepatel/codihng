@@ -1,0 +1,124 @@
+Vue Basics
+
+Reactive Data --> Anything in data() is reactive (UI updates when data changes).
+
+Props --> Parent --> Child communication.
+
+Emit --> Child --> Parent communication ($emit).
+
+Computed --> Cached reactive values (for derived data).
+
+Watchers --> Run code when a value changes.
+
+Directives --> v-if, v-for, v-model--> two way binding , v-bind(:)--> connect data to html as attribute, v-on(@)-->Add event.
+
+---
+
+ Vue Lifecycle (must-know hooks)
+
+created() --> Runs when component is created.
+
+mounted() --> Runs when DOM is ready.
+
+updated() --> Runs on data change + re-render.
+
+unmounted() --> Cleanup (like componentWillUnmount in React).
+
+
+
+---
+
+ Vuex (State Management)
+
+State --> Single source of truth (global reactive data).store data like  in global variable 
+
+Getters --> Computed properties for the store.read-only views of state
+
+Mutations --> Synchronous state changes (commit).change data 
+
+Actions --> Async ops (e.g., API calls) --> then commit a mutation (dispatch). 
+
+Modules --> Split big stores into smaller pieces.
+
+
+> Rule:
+
+UI reads from state/getters
+
+UI changes state by dispatch('action') --> commit('mutation')
+
+hence component asks Actions--> Action calls Mutations --> Mutation updates State--> Ui auto updates
+Component --> dispatch(action) --> action does async --> commit(mutation) --> mutation updates state --> UI auto-reacts
+
+
+
+---
+
+ Other Important Vue Stuff
+
+Components --> Small, reusable building blocks.
+
+Slots --> Pass HTML/template content into a component.
+
+Vue Router --> For SPA navigation (<router-link>, <router-view>).
+
+Composition API (setup()) --> More flexible way of writing logic than Options API.
+
+Pinia --> New recommended alternative to Vuex (simpler, lighter).
+
+---
+ Options API (Old Way)
+
+export default {
+  data() {
+    return {
+      count: 0
+    };
+  },
+  methods: {
+    increment() {
+      this.count++;
+    }
+  },
+  mounted() {
+    console.log('Mounted!');
+  }
+};
+
+---
+
+ Composition API (New Way)
+
+```js
+import { ref, onMounted } from 'vue';
+
+export default {
+  setup() {
+    const count = ref(0);
+    const increment = () => count.value++;
+
+    onMounted(() => {
+      console.log('Mounted!');
+    });
+
+    return { count, increment };
+  }
+};
+```
+
+---
+
+ Key Differences:
+
+| Feature   | Options API                                 | Composition API        |
+| --------- | ------------------------------------------- | ---------------------- |
+| Structure | Grouped by option (data, methods, etc.)     | Grouped by logic   |
+| `data`    | function returning object                   | `ref()` / `reactive()` |
+| `methods` | under `methods`                             | inline functions       |
+| Lifecycle | e.g. `mounted()`                            | `onMounted()`          |
+| `this`    | used everywhere                             | not used (direct refs) |
+
+Use Composition API  for better logic reuse and cleaner large components.
+Use Options API for simpler or small components.
+
+---
